@@ -76,3 +76,6 @@ IMPORTANT: Make sure your Certificate has the private key associated with it in 
 
 ## Step 22
 ![Step 22](https://github.com/Redth/PushSharp/raw/master/Documentation/APNS-Guide-Images/apns-guide-022.png)
+
+
+That's it!  As mentioned before, you can repeat steps 7 through 20 for your Production certificate.  Good luck!
