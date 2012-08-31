@@ -1,6 +1,7 @@
 The problems with Apple's new Enhanced notification format:
-1. Apple never sends a response for messages that succeeded, so we can't block on reading the stream since it may never have any data available to read!
-2. An error response may not immediately be returned before you have a chance to send more notifications to the stream, but before Apple closes the connection.  These notifications that might still ‘make it through’ are left in limbo.  They are never acknowledged or delivered, and never have error responses returned for them.
+
+  1. Apple never sends a response for messages that succeeded, so we can't block on reading the stream since it may never have any data available to read!
+  2. An error response may not immediately be returned before you have a chance to send more notifications to the stream, but before Apple closes the connection.  These notifications that might still ‘make it through’ are left in limbo.  They are never acknowledged or delivered, and never have error responses returned for them.
 
 **Workarounds**
 
