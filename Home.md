@@ -4,3 +4,5 @@ Welcome to the PushSharp wiki!
 [How to Configure & Send Apple Push Notifications using PushSharp](https://github.com/Redth/PushSharp/wiki/How-to-Configure-&-Send-Apple-Push-Notifications-using-PushSharp)
 
 [How to Configure & Send Android GCM Google Cloud Messaging Push Notifications using PushSharp](https://github.com/Redth/PushSharp/wiki/How-to-Configure-&-Send-GCM-Google-Cloud-Messaging-Push-Notifications-using-PushSharp)
+
+[Apple's Enhanced Format and our awesome workaround!](https://github.com/Redth/PushSharp/wiki/Apple's-Enhanced-Format-and-our-awesome-workaround!)
