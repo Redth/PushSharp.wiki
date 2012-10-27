@@ -83,7 +83,7 @@ push.StartGoogleCloudMessagingPushService(
 push.QueueNotification(NotificationFactory.AndroidGcm()
   .ForDeviceRegistrationId("<Android App GCM Registration ID>")
   .WithCollapseKey("NONE")
-  .WithJson("{\"alert\":\"Alert Text!\",\"badge\":\"7\"}"));
+  .WithJson("{\\"alert\\":\\"Alert Text!\\",\\"badge\\":\\"7\\"}"));
   
 Console.WriteLine("Waiting for Queue to Finish...");
 
