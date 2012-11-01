@@ -1,8 +1,8 @@
 In this document I describe the process in order to use ASPn notification system using PushSharp. This document focused in the import certificate .p12 into Azure platform. 
 
 ## Initial requriments:
-.p12 file with certificate generated in Mac for using APNs messages.
-.cer file with certificate of root entity ‘'Apple Worldwide Developer Relations Certification Authority’
+* .p12 file with certificate generated in Mac for using APNs messages.
+* .cer file with certificate of root entity ‘'Apple Worldwide Developer Relations Certification Authority’
 ## Step 1: Prepare the certificates
 Azure only accept certificates from .pfx extension files. You have .p12 file that use to send push notification by using pushSharp. Rename this file to .pfx extensions, .pfx and .p12 extensions are the same format. Therefore .p12 file you have ready to import into Azure.
 
