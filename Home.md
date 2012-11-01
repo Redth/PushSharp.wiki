@@ -6,3 +6,4 @@ Welcome to the PushSharp wiki!
 [How to Configure & Send Android GCM Google Cloud Messaging Push Notifications using PushSharp](https://github.com/Redth/PushSharp/wiki/How-to-Configure-&-Send-GCM-Google-Cloud-Messaging-Push-Notifications-using-PushSharp)
 
 [Apple's Enhanced Format and our awesome workaround!](https://github.com/Redth/PushSharp/wiki/Apple's-Enhanced-Format-and-our-awesome-workaround!)
+[How to Implement and Configure .p12 Certificate for APNS on the Azure Platform](https://github.com/Redth/PushSharp/wiki/How-to-implement-&-configure-.p12-certificate-(APNs)-on-Azure-Platform)
