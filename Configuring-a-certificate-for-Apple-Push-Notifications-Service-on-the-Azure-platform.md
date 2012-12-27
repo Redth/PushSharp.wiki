@@ -20,13 +20,16 @@ var certificate = store.Certificates
 var channel = new ApplePushChannelSettings(true, certificate);
 ...
 ```
-1. Set the Runtime mode of the role to *elevated* in ServiceDefinition.csdef:
+1. Declare the certificate and set the Runtime mode of the role to *elevated* in ServiceDefinition.csdef:
 ```xml
 <WorkerRole name="WorkerApp" vmsize="ExtraSmall">
     <Runtime executionContext="elevated" />
+    <Certificates>
+      <Certificate name="ApplePushCertificate" storeLocation="LocalMachine" storeName="My" />
+    </Certificates>
     ...
 </WorkerRole>
 ```
-It's needed to give access to the certificate's private key to this role.
+Elevated mode is needed to give access to the certificate's private key for this role.
 
 The end.
