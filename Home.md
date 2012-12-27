@@ -9,4 +9,4 @@ Welcome to the PushSharp wiki!
 
 [How to Implement and Configure .p12 Certificate for APNS on the Azure Platform](https://github.com/Redth/PushSharp/wiki/How-to-Configure-.p12-certificates-for-APNS-on-the-Azure-Platform)
 
-[Configuring a certificate for APNS on the Azure Platform (version 2)](https://github.com/Redth/PushSharp/wiki/configuring-a-certificate-for-APNS-on-the-Azure-Platform-version-2)
+[Configuring a certificate for APNS on the Azure Platform (version 2)](https://github.com/Redth/PushSharp/wiki/Configuring-a-certificate-for-Apple-Push-Notifications-Service-on-the-Azure-platform)
