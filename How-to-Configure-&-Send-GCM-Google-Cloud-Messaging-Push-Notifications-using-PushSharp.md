@@ -61,33 +61,26 @@ Once you have your:
 You are ready to start sending notifications!  Take a look at the following code, and be sure to substitue in your own values where specified:
 
 ```csharp
-//Create our service	
-PushService push = new PushService();
+//Create our push services broker
+var push = new PushBroker();
 
-//Wire up the events
-push.Events.OnDeviceSubscriptionExpired += new Common.ChannelEvents.DeviceSubscriptionExpired(Events_OnDeviceSubscriptionExpired);
-push.Events.OnDeviceSubscriptionIdChanged += new Common.ChannelEvents.DeviceSubscriptionIdChanged(Events_OnDeviceSubscriptionIdChanged);
-push.Events.OnChannelException += new Common.ChannelEvents.ChannelExceptionDelegate(Events_OnChannelException);
-push.Events.OnNotificationSendFailure += new Common.ChannelEvents.NotificationSendFailureDelegate(Events_OnNotificationSendFailure);
-push.Events.OnNotificationSent += new Common.ChannelEvents.NotificationSentDelegate(Events_OnNotificationSent);
+//Wire up the events for all the services that the broker registers
+push.OnNotificationSent += NotificationSent;
+push.OnChannelException += ChannelException;
+push.OnServiceException += ServiceException;
+push.OnNotificationFailed += NotificationFailed;
+push.OnDeviceSubscriptionExpired += DeviceSubscriptionExpired;
+push.OnDeviceSubscriptionChanged += DeviceSubscriptionChanged;
+push.OnChannelCreated += ChannelCreated;
+push.OnChannelDestroyed += ChannelDestroyed;
 
-//Configure and start Android GCM
-//IMPORTANT: The SENDER_ID is your Google API Console App Project ID.
-//  Be sure to get the right Project ID from your Google APIs Console.  It's not the named project ID that appears in the Overview,
-//  but instead the numeric project id in the url: eg: https://code.google.com/apis/console/?pli=1#project:785671162406:overview
-//  where 785671162406 is the project id, which is the SENDER_ID to use!
-push.StartGoogleCloudMessagingPushService(
-  new GcmPushChannelSettings("<Sender ID>", "<API Access API Key>", "<Android App Package Name>"));
 
-//Fluent construction of an Android GCM Notification
-push.QueueNotification(NotificationFactory.AndroidGcm()
-  .ForDeviceRegistrationId("<Android App GCM Registration ID>")
-  .WithCollapseKey("NONE")
-  .WithJson("{\\"alert\\":\\"Alert Text!\\",\\"badge\\":\\"7\\"}"));
-  
-Console.WriteLine("Waiting for Queue to Finish...");
+push.RegisterGcmService(new GcmPushChannelSettings("YOUR GCM AUTHORIZATION KEY HERE"));
+
+push.QueueNotification(new GcmNotification().ForDeviceRegistrationId("DEVICE REGISTRATION ID HERE")
+                      .WithJson("{\"alert\":\"Hello World!\",\"badge\":7,\"sound\":\"sound.caf\"}"));
+
 
 //Stop and wait for the queues to drains
-push.StopAllServices(true);
+push.StopAllServices();
 ```
-
