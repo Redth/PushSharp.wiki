@@ -58,7 +58,7 @@ Once you have your:
 - Android Application Package Name (eg: com.pushsharp.test)
 - One or more Android App GCM device Registration ID's for the devices you want to send Notifications to (see the wiki for how to obtain this in a Mono for Android Application)
 
-You are ready to start sending notifications!  Take a look at the following code, and be sure to substitue in your own values where specified:
+You are ready to start sending notifications!  Take a look at the following code, and be sure to substitute in your own values where specified:
 
 ```csharp
 //Create our push services broker
