@@ -58,6 +58,6 @@ In my case I add the file to new folder in my project called “certificates”.
 ![Codigo](http://www.exentic.com/pushsharp/image009.png)
 
 
-In this capture you can see “Update” but in your case the title is “Create” I think or something like this.
+In this diagram above, you can see the “Update” but in your case, the title is “Create”.
 
-I hope that this documentation are useful to you.
+I hope that this documentation is useful to you.
