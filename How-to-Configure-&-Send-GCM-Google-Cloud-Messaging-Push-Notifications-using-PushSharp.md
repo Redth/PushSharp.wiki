@@ -81,6 +81,6 @@ push.QueueNotification(new GcmNotification().ForDeviceRegistrationId("DEVICE REG
                       .WithJson(@"{""alert"":""Hello World!"",""badge"":7,""sound"":""sound.caf""}"));
 
 
-//Stop and wait for the queues to drains
+//Stop and wait for the queues to drains before it dispose 
 push.StopAllServices();
 ```
