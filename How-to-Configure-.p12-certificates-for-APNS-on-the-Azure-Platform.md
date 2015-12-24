@@ -3,6 +3,7 @@ In this document I describe the process in order to use ASPn notification system
 ## Initial requriments:
 * .p12 file with certificate generated in Mac for using APNs messages.
 * .cer file with certificate of root entity ‘'Apple Worldwide Developer Relations Certification Authority’
+
 ## Step 1: Prepare the certificates
 Azure only accept certificates from .pfx extension files. You have .p12 file that use to send push notification by using pushSharp. Rename this file to .pfx extensions, .pfx and .p12 extensions are the same format. Therefore .p12 file you have ready to import into Azure.
 
@@ -15,15 +16,17 @@ In my case I have root certificate 'Apple Worldwide Developer Relations Certific
 Change [yourPass] to your password that you want. This password is necessary to import certificate to azure cloud service.
 ![Codigo](http://www.exentic.com/pushsharp/codigo.jpg)
 When you run this application you get a new file called “autoridad.pfx” ready to be import into Azure Cloud Service.
-## Step 1: Create a new Cloud Service
-1.- Login to you Azure account
-2.- In the left bar you can see “Cloud Services”, then you create a new Cloud Services by clicking New button at the bottom of the page. 
+
+## Step 2: Create a new Cloud Service
+1. Login to you Azure account
+2. In the left bar you can see “Cloud Services”, then you create a new Cloud Services by clicking New button at the bottom of the page. 
 ![Codigo](http://www.exentic.com/pushsharp/image002.png)
-3.- url you can insert the name of cloud services.
-4.- When cloud services is created you must edit this cloud services, by clicking over the name column. You can see a new page with a tabbar in top of the page like this:
+3. url you can insert the name of cloud services.
+4. When cloud services is created you must edit this cloud services, by clicking over the name column. You can see a new page with a tabbar in top of the page like this:
 ![Codigo](http://www.exentic.com/pushsharp/image003.png)
-5.- Select “Certificates” section. The list is empty now, here you must upload two .pfx files, the root certificate (convert to .pfx by using c# sharp app) as well as .pfx file (that you rename from .p12 file and content the certificate in order to use in pushsharp app). For do this you click “upload” from options in bottom of the page.
-6.- Once you import two certificates (only one of them won’t work) the next step is to apply this certificates into your project in visual studio.
+5. Select “Certificates” section. The list is empty now, here you must upload two .pfx files, the root certificate (convert to .pfx by using c# sharp app) as well as .pfx file (that you rename from .p12 file and content the certificate in order to use in pushsharp app). For do this you click “upload” from options in bottom of the page.
+6. Once you import two certificates (only one of them won’t work) the next step is to apply this certificates into your project in visual studio.
+
 ## Step 3.- Associate certificates with our project in Visual Studio
 First at all you must be a solution with your project and Azure deployment. You can see something like this:
 
