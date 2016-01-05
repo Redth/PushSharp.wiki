@@ -51,12 +51,13 @@ Dim appleCert = File.ReadAllBytes(Path.Combine(AppDomain.CurrentDomain.BaseDirec
 
 In my case I add the file to new folder in my project called “certificates”.
 ## 5.- Finally, create a Production environment in Cloud Services
-1.- When you enter in Cloud Services in Azure management console you can see that the platform says “Any production/testing environment is up” or something like this… you can create a new production or testing environment.
-2.- Now, you open Visual Studio again and you have to create a new Package of your project, for do that:
-* Right click over Azure project in your solution
-* Select “Pacage” option from list.
-* This option creates two files, the project package and configuration pagage. You have to see where Visual Studio create them.
-3.- Finally, go to Azure platform console and select you Cloud Service. Select “Panel” from options top bar, then select “Upload” from bottom options bar. You have to  upload two files (packages) Visual Studio create in prior Step.
+
+1. When you enter in Cloud Services in Azure management console you can see that the platform says “Any production/testing environment is up” or something like this… you can create a new production or testing environment.
+2. Now, you open Visual Studio again and you have to create a new Package of your project, for do that:
+  1. Right click over Azure project in your solution
+  2. Select “Package” option from list.
+  3. This option creates two files, the project package and configuration pagage. You have to see where Visual Studio create them.
+3. Finally, go to Azure platform console and select you Cloud Service. Select “Panel” from options top bar, then select “Upload” from bottom options bar. You have to  upload two files (packages) Visual Studio create in prior Step.
 
 ![Codigo](http://www.exentic.com/pushsharp/image009.png)
 
