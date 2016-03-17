@@ -1,10 +1,8 @@
-This approach is simpler in configuration and maintenance than [the previously described solution](https://github.com/Redth/PushSharp/wiki/How-to-Configure-.p12-certificates-for-APNS-on-the-Azure-Platform).
-
-The solution **doesn't require storing a separate certificate file** and it requires **only a single certificate to be uploaded** to Azure.
+This solution **doesn't require storing a separate certificate file** and it requires **only a single certificate to be uploaded** to Azure.
 
 So, follow these steps to configure APNS on Azure.
 
-1. Create your APNS certificate and export it with private key to p12 file. This process is described [here](https://github.com/Redth/PushSharp/wiki/How-to-Configure-&-Send-Apple-Push-Notifications-using-PushSharp) (steps 1-20).
+1. Create your APNS certificate and export it with private key to p12 file. This process is described [here](https://github.com/Redth/PushSharp/wiki/How-to-Configure-&-Send-Apple-Push-Notifications-using-PushSharp).
 1. Rename p12 file to pfx. It has the same format, only the extension changes.
 1. Upload it to Azure portal (Cloud Service -> Certificates -> Upload). After the upload remember the certificate's thumbprint. It's right in the cloud service certificates list.
 1. In your application you can get the certificate with the following code:
