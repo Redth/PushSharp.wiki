@@ -5,7 +5,8 @@ Welcome to the PushSharp wiki!
 
 ## Guides for Sending Push Notifications
 
-[How to Implement and Configure .p12 Certificate for APNS on the Azure Platform](https://github.com/Redth/PushSharp/wiki/How-to-Configure-.p12-certificates-for-APNS-on-the-Azure-Platform)
+### Apple APNS
+[How to Configure & Send Apple Push Notifications using PushSharp](https://github.com/Redth/PushSharp/wiki/How-to-Configure-&-Send-Apple-Push-Notifications-using-PushSharp)
 
 [Configuring a certificate for APNS on the Azure Platform (version 2)](https://github.com/Redth/PushSharp/wiki/Configuring-a-certificate-for-Apple-Push-Notifications-Service-on-the-Azure-platform)
 
