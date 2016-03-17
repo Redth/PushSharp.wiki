@@ -1,81 +1,181 @@
-This is a step by step Picture guide that will show you how to set up your Apple App to be enabled for sending push notifications, create the proper certificates for sending push notifications, and how to configure your PushSharp code to send out push notifications.
 
-I cannot stress enough about how important it is in this process to make sure you are using the right Push SSL Certificates (either Development/Sandbox or Production), as well as the type of provisioning profile you are using to generate your device tokens!  Almost everyone who has issues with sending notifications, has an issue with not setting this up properly!
+# How to Create an APNS .p12 Certificate on Mac
 
-**Sandbox/Development** <=> **Development Push SSL Certificate** <=> **Development Provisioning Profile App Signing**
-**Production** <=> **Production Push SSL Certificate** <=> **AdHoc or AppStore Provisioning Profile App Signing**
+The tutorial requires that you use a Mac, and that you have an Apple Developer account, with an App ID already setup.
 
-## Step 1
-Login to the iOS Dev Center, and continue to the iOS Provisioning Portal
-![Step 1](https://github.com/Redth/PushSharp/raw/master/Documentation/APNS-Guide-Images/apns-guide-001.png)
+## Step 1: Login to Apple Developer Member Center
 
-## Step 2
-Go to the App IDs section to setup Push Services for your App
-![Step 2](https://github.com/Redth/PushSharp/raw/master/Documentation/APNS-Guide-Images/apns-guide-002.png)
+ - Navigate to https://developer.apple.com/membercenter/index.action and Login.
+ - Click on *Certificates, Identifiers & Profiles*.
 
-## Step 3
-If you already have an App ID, continue to Step 5
-![Step 3](https://github.com/Redth/PushSharp/raw/master/Documentation/APNS-Guide-Images/apns-guide-003.png)
-
-## Step 4
-![Step 4](https://github.com/Redth/PushSharp/raw/master/Documentation/APNS-Guide-Images/apns-guide-004.png)
-
-## Step 5
-If Push is already enabled for your App, it may be worth going in to configure it again, and regenerate your certificates, unless you know for certain that the private and public keys for your certificates are already exported in a .p12 file, or you know where they are to obtain a .p12 file with them.  If that didn't make any sense, or push is not already enabled, or it is enabled but no certificates have been created, continue following!
-![Step 5](https://github.com/Redth/PushSharp/raw/master/Documentation/APNS-Guide-Images/apns-guide-005.png)
-
-## Step 6
-![Step 6](https://github.com/Redth/PushSharp/raw/master/Documentation/APNS-Guide-Images/apns-guide-006.png)
-
-## Step 7
-NOTE: After this guide, you will repeat steps 7 through 20 for the 'Production' Push SSL Certificate.
-![Step 7](https://github.com/Redth/PushSharp/raw/master/Documentation/APNS-Guide-Images/apns-guide-007.png)
-
-## Step 8
-![Step 8](https://github.com/Redth/PushSharp/raw/master/Documentation/APNS-Guide-Images/apns-guide-008.png)
-
-## Step 9
-![Step 9](https://github.com/Redth/PushSharp/raw/master/Documentation/APNS-Guide-Images/apns-guide-009.png)
-
-## Step 10
-![Step 10](https://github.com/Redth/PushSharp/raw/master/Documentation/APNS-Guide-Images/apns-guide-010.png)
-
-## Step 11
-![Step 11](https://github.com/Redth/PushSharp/raw/master/Documentation/APNS-Guide-Images/apns-guide-011.png)
-
-## Step 12
-![Step 12](https://github.com/Redth/PushSharp/raw/master/Documentation/APNS-Guide-Images/apns-guide-012.png)
-
-## Step 13
-![Step 13](https://github.com/Redth/PushSharp/raw/master/Documentation/APNS-Guide-Images/apns-guide-013.png)
-
-## Step 14
-![Step 14](https://github.com/Redth/PushSharp/raw/master/Documentation/APNS-Guide-Images/apns-guide-014.png)
-
-## Step 15
-![Step 15](https://github.com/Redth/PushSharp/raw/master/Documentation/APNS-Guide-Images/apns-guide-015.png)
-
-## Step 16
-![Step 16](https://github.com/Redth/PushSharp/raw/master/Documentation/APNS-Guide-Images/apns-guide-016.png)
-
-## Step 17
-![Step 17](https://github.com/Redth/PushSharp/raw/master/Documentation/APNS-Guide-Images/apns-guide-017.png)
-
-## Step 18
-IMPORTANT: Make sure your Certificate has the private key associated with it in your keychain.  Some people make the mistake of going into the provisioning portal on a different development machine, and simply downloading the Push certificate that's already been created previously.  If you do this on a different machine, it will NOT have the private key, and you will not be able to use it to connect to send notifications.  One way you can tell if the private key exists in Keychain is if there's a little grey triangle beside the certificate that when clicked, expands the certificate to show the private key associated with it.
-![Step 18](https://github.com/Redth/PushSharp/raw/master/Documentation/APNS-Guide-Images/apns-guide-018.png)
-
-## Step 19
-![Step 19](https://github.com/Redth/PushSharp/raw/master/Documentation/APNS-Guide-Images/apns-guide-019.png)
-
-## Step 20
-![Step 20](https://github.com/Redth/PushSharp/raw/master/Documentation/APNS-Guide-Images/apns-guide-020.png)
-
-## Step 21
-![Step 21](https://github.com/Redth/PushSharp/raw/master/Documentation/APNS-Guide-Images/apns-guide-021.png)
-
-## Step 22
-![Step 22](https://github.com/Redth/PushSharp/raw/master/Documentation/APNS-Guide-Images/apns-guide-022.png)
+![Step 1. Login to Apple Developer Member Center](https://raw.githubusercontent.com/Redth/PushSharp/master/Resources/apns-guide/apns-01.png)
 
 
-That's it!  As mentioned before, you can repeat steps 7 through 20 for your Production certificate.  Good luck!
+
+
+## Step 2: Choose your App ID
+ 
+ - Select your App ID from the list (You must have already created your App ID).
+ - Click *Continue*.
+ 
+![Step 2. Choose your App Id](https://raw.githubusercontent.com/Redth/PushSharp/master/Resources/apns-guide/apns-02.png)
+
+
+
+
+## Step 3: Choose Sandbox or Production
+ 
+ - Choose either *Apple Push Notification service SSL (Sandbox)* or *Apple Push Notification service SSL (Sandbox & Production)* as the certificate type, depending on which server you need to connect to. 
+ - Click *Continue*.
+ 
+It's important to choose the correct type of certificate here for what you plan on doing.
+
+A *Device Token* generated by an app signed with a *Development Provisioning Profile* is **only** valid for use with the *Sandbox* APNS server.
+
+A *Device Token* generated by an app signed with an *AdHoc* or *AppStore* *Provisioning Profile* is **only** valid for use with the *Production* APNS server.
+ 
+NOTE: Some users have reported issues with notification delivery using the combined *Apple Push Notification service SSL (Sandbox & Production)* certificate when trying to send notifications to the *Sandbox* APNS server.
+
+![Step 2. Choose your App Id](https://raw.githubusercontent.com/Redth/PushSharp/master/Resources/apns-guide/apns-03.png)
+
+
+
+
+## Step 4: Information about Requesting a Certificate
+ 
+ - Note the information about creating a CSR (Certificate Signing Request).
+ - Click *Continue*.
+ 
+![Step 4. Information about Requesting a Certificate](https://raw.githubusercontent.com/Redth/PushSharp/master/Resources/apns-guide/apns-04.png)
+
+
+
+
+## Step 5: Open Keychain Access
+ 
+ - Open the *Keychain Access* app.
+ 
+![Step 5. Open Keychain Access](https://raw.githubusercontent.com/Redth/PushSharp/master/Resources/apns-guide/apns-05.png)
+
+
+
+
+
+## Step 6: Create a Certificate Signing Request
+ 
+ - Click the *Keychain Access* menu bar item
+ - Open the *Certificate Assistant* menu sub item
+ - Click the *Request a Certificate From a Certificate Authority...* menu sub item
+ 
+![Step 6. Create a Certificate Signing Request](https://raw.githubusercontent.com/Redth/PushSharp/master/Resources/apns-guide/apns-06.png)
+
+
+
+
+## Step 7: Enter Certificate Signing Request Details
+ 
+ - Enter your email address (to be safe, make it the same as your Apple ID developer account email address).
+ - Enter a Common Name (eg: your name)
+ - Choose Request is: *Saved to disk*
+ - Click *Continue*.
+ 
+![Step 7. Enter Certificate Signing Request Details](https://raw.githubusercontent.com/Redth/PushSharp/master/Resources/apns-guide/apns-07.png)
+
+
+
+
+## Step 8: Save the Certificate Signing Request
+ 
+ - Pick a location and filename to save the request to
+ - Click *Save*.
+ 
+![Step 8. Save the Certificate Signing Request](https://raw.githubusercontent.com/Redth/PushSharp/master/Resources/apns-guide/apns-08.png)
+
+
+
+
+
+## Step 9: Complete Certificate Signing Request
+ 
+ - Click *Done*.
+ 
+![Step 9. Complete Certificate Signing Request](https://raw.githubusercontent.com/Redth/PushSharp/master/Resources/apns-guide/apns-09.png)
+
+
+
+
+
+## Step 10: Upload the Certificate Signing Request
+ 
+ - Switch back to your browser.
+ - Click *Choose File...*
+ - Select the Certificate Signing Request file you just created and saved.
+ - Click *Continue*.
+ 
+![Step 10. Upload the Certificate Signing Request](https://raw.githubusercontent.com/Redth/PushSharp/master/Resources/apns-guide/apns-10.png)
+
+
+
+
+
+## Step 11: Download the Certificate
+ 
+ - Your certificate should be ready. 
+ - Click *Download* to download the certificate.
+ - Open the downloaded certificate file (it should automatically open in *Keychain Access*, otherwise open it manually in *Keychain Access*)
+ 
+![Step 11. Download the Certificate](https://raw.githubusercontent.com/Redth/PushSharp/master/Resources/apns-guide/apns-11.png)
+
+
+
+
+
+
+## Step 12: Find the Certificate and Private Key
+ 
+ - Find the certificate you just opened/imported in Keychain Access
+ - Expand the certificate to show the *Private Key*
+ 
+![Step 12. Find the Certificate and Private Key](https://raw.githubusercontent.com/Redth/PushSharp/master/Resources/apns-guide/apns-12.png)
+
+
+
+
+## Step 13: Export the Private Key
+ 
+ - Select only the *Private Key* portion of the certificate
+ - Right click the *Private Key* portion of the certificate
+ - Click *Export "Common Name"...* on the popup menu.
+ 
+![Step 13. Export the Private Key](https://raw.githubusercontent.com/Redth/PushSharp/master/Resources/apns-guide/apns-13.png)
+
+
+
+
+
+## Step 14: Choose a Location for the Exported Key
+ 
+ - Choose a location and filename to export the *.p12* file to
+ - Click *Save*.
+ 
+![Step 14. Choose a location for the exported key](https://raw.githubusercontent.com/Redth/PushSharp/master/Resources/apns-guide/apns-14.png)
+
+
+
+
+## Step 15: Password Protect the .p12 File
+ 
+ - *Optionally* choose a password for the *.p12* file to protect its private key contents.
+ - Click *OK*.
+ 
+![Step 15. Password Protect the .p12 File](https://raw.githubusercontent.com/Redth/PushSharp/master/Resources/apns-guide/apns-15.png)
+
+
+
+
+
+## Done!
+
+You should now have a *.p12* file that contains the private key for connecting to Apple's APNS servers.  This certificate file can be used in PushSharp with the password for it.
+
+Congratulations, you did it!
