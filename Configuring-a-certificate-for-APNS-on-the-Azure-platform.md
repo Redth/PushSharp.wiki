@@ -39,7 +39,7 @@ Push notification certificates are uploaded to a web app via the azure portal. (
 
 Change the ".p12" file extension to ".pfx"
 
-This part is crucial: 
+**This part is crucial:** 
 Add this Application Setting to your Azure Web App (Application Settings > App Settings) 
 
 Key: WEBSITE_LOAD_CERTIFICATES 
