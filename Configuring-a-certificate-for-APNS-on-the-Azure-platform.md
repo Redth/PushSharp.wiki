@@ -30,3 +30,14 @@ var channel = new ApplePushChannelSettings(true, certificate);
 Elevated mode is needed to give access to the certificate's private key for this role.
 
 The end.
+
+
+
+#When Using an Azure Web App
+
+Push notification certificates are uploaded to a web app via the azure portal. (Settings > Custom Domains and SSL > Certificates) 
+Change the ".p12" file extension to ".pfx"
+
+This part is crucial: Add this Application Setting to your Azure Web App (Application Settings > App Settings) 
+Key: WEBSITE_LOAD_CERTIFICATES 
+Value: * (meaning it will load all certificates in the Certificate Store for this Web App)
