@@ -43,4 +43,5 @@ This part is crucial:
 Add this Application Setting to your Azure Web App (Application Settings > App Settings) 
 
 Key: WEBSITE_LOAD_CERTIFICATES 
+
 Value: * (meaning it will load all certificates in the Certificate Store for this Web App)
