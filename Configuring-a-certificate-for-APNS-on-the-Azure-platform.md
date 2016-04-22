@@ -47,4 +47,4 @@ Key: WEBSITE_LOAD_CERTIFICATES
 Value: * (meaning it will load all certificates in the Certificate Store for this Web App)
 
 
-Note: you'll probably want to set the Web App to be always running, so your APNS connections are being closed and reopened all the time. Requires Basic pricing tier or above.
+Note: you'll probably want to set the Web App to be always running so your APNS connections aren't being closed and reopened all the time. Requires Basic pricing tier or above.
