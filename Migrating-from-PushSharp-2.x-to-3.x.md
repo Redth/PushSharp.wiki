@@ -144,45 +144,51 @@ broker.OnNotificationFailed += (notification, aggregateEx) => {
 	aggregateEx.Handle (ex => {
 	
 		// See what kind of exception it was to further diagnose
-		if (ex is GcmNotificationException) {
-			var notificationException = ex as GcmNotificationException;
-			
+		if(ex is GcmNotificationException) {
+			var x = ex as GcmNotificationException;
+
 			// Deal with the failed notification
-			var gcmNotification = notificationException.Notification;
-			var description = notificationException.Description;
+			GcmNotification n = x.Notification;
+			string description = x.Description;
 
-			Console.WriteLine ($"Notification Failed: ID={gcmNotification.MessageId}, Desc={description}");
-		} else if (ex is GcmMulticastResultException) {
+			Console.WriteLine($"Notification Failed: ID={n.MessageId}, Desc={description}");
+		}
+		else if(ex is GcmMulticastResultException) {
 
-			multicastException = ex as GcmMulticastResultException;
+			var x = ex as GcmMulticastResultException;
 
-			foreach (var succeededNotification in multicastException.Succeeded) {
-				Console.WriteLine ($"Notification Failed: ID={succeededNotification.MessageId}");
+			foreach(var succeededNotification in x.Succeeded) {
+				Console.WriteLine($"Notification Failed: ID={succeededNotification.MessageId}");
 			}
 
-			foreach (var failedKvp in multicastException.Failed) {
-				var n = failedKvp.Key;
-				var e = failedKvp.Value;
+			foreach(var failedKvp in x.Failed) {
+				GcmNotification n = failedKvp.Key;
+				var e = failedKvp.Value as GcmNotificationException;
 
-				Console.WriteLine ($"Notification Failed: ID={n.MessageId}, Desc={e.Description}");
+				Console.WriteLine($"Notification Failed: ID={n.MessageId}, Desc={e.Description}");
 			}
 
-		} else if (ex is DeviceSubscriptionExpiredException) {
+		}
+		else if(ex is DeviceSubscriptionExpiredException) {
+			var x = (DeviceSubscriptionExpiredException)ex;
 
-			var oldId = ex.OldSubscriptionId;
-			var newId = ex.NewSubscriptionId;
+			string oldId = x.OldSubscriptionId;
+			string newId = x.NewSubscriptionId;
 
-			Console.WriteLine ($"Device RegistrationId Expired: {oldId}");
+			Console.WriteLine($"Device RegistrationId Expired: {oldId}");
 
-			if (!string.IsNullOrEmpty (newId)) {
+			if(!string.IsNullOrEmpty(newId)) {
 				// If this value isn't null, our subscription changed and we should update our database
-				Console.WriteLine ($"Device RegistrationId Changed To: {newId}");
+				Console.WriteLine($"Device RegistrationId Changed To: {newId}");
 			}
-		} else if (ex is RetryAfterException) {
+		}
+		else if(ex is RetryAfterException) {
+			var x = ex as RetryAfterException;
 			// If you get rate limited, you should stop sending messages until after the RetryAfterUtc date
-			Console.WriteLine ($"Rate Limited, don't send more until after {ex.RetryAfterUtc}");
-		} else {
-			Console.WriteLine ("Notification Failed for some (Unknown Reason)");
+			Console.WriteLine($"Rate Limited, don't send more until after {x.RetryAfterUtc}");
+		}
+		else {
+			Console.WriteLine("Notification Failed for some (Unknown Reason)");
 		}
 
 		// Mark it as handled
