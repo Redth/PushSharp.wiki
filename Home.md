@@ -1,7 +1,7 @@
 Welcome to the PushSharp wiki!
 
 ## Migrating from 2.x to 3.x
-[Migrating from PushSharp 2.x to 3.x](https://github.com/Redth/PushSharp/wiki/Migrating-from-PushSharp-2.x-to-3.x-)
+[Migrating from PushSharp 2.x to 3.x](https://github.com/Redth/PushSharp/wiki/Migrating-from-PushSharp-2.x-to-3.x)
 
 ## Guides for Sending Push Notifications
 
