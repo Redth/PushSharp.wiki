@@ -9,7 +9,7 @@ There was much more confusion than I would have expected around how PushSharp pr
 
 This is really simple.  For most people, they will want to create an instance of a platform specific broker for each platform they want to use.  In some cases where you are supporting multiple apps, you may need to create multiple brokers for each platform as well (one for each app).
 
-It might make sense for you to define your own objects to keep track of broker instances.  Typically this would involve some sort of dictionary, and could be as simple as creating a `Dictionary<string, ApnsServiceBroker>` type of dictionary for each platform, where the key is your application's id.
+It might make sense for you to define your own objects to keep track of broker instances.  Typically this would involve some sort of dictionary, and could be as simple as creating a `Dictionary<string, AppPushBrokers>` type of dictionary for each platform, where the key is your application's id.
 
 Or, here's something I would likely use:
 
