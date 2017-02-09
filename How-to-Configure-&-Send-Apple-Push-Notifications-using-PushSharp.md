@@ -179,3 +179,24 @@ NOTE: Some users have reported issues with notification delivery using the combi
 You should now have a *.p12* file that contains the private key for connecting to Apple's APNS servers.  This certificate file can be used in PushSharp with the password for it.
 
 Congratulations, you did it!
+
+# How to configure ApnsServiceBroker
+
+## Configure connections
+
+The Connection default in ApnsServiceBroker is 1.
+You can change the value using `ChangeScale`.
+```
+this.ApnBroker = new ApnsServiceBroker(appleConfig);
+this.ApnBroker.ChangeScale(10);
+```
+
+## Configure batch size and timer
+
+There is a timer in each connection. The timer is triggered every 750 ms or when the number of notifications in each connection reaches 1000.
+
+```
+var appleConfig = new ApnsConfiguration(environment,certificateData, certificateFilePwd);
+appleConfig.InternalBatchSize = 2000;
+appleConfig.InternalBatchingWaitPeriod = System.TimeSpan.FromMilliseconds(500);
+```
